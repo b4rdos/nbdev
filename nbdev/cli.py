@@ -102,10 +102,11 @@ def nbdev_new(**kwargs):
             warnings.simplefilter('ignore', UserWarning)
             tag = GhApi(gh_host='https://api.github.com', authenticate=False
                        ).repos.get_latest_release(org_or_usr, repo).tag_name
+            tmpl_tag = tag[1:] if tag.startswith('v') else tag
 
     url = f"https://github.com/{org_or_usr}/{repo}/archive/{tag}.tar.gz"
     extract_tgz(url)
-    tmpl_path = path/f'{repo}-{tag}'
+    tmpl_path = path/f'{repo}-{tmpl_tag}'
 
     cfg.nbs_path.mkdir(exist_ok=True)
     nbexists = bool(first(cfg.nbs_path.glob('*.ipynb')))
